@@ -19,9 +19,9 @@ jobs:
       - name: Set up Android SDK tools
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37'
+          packages: 'platform-tools platforms;android-36'
       - name: Build FOSS debug APK
-        run: bash ./gradlew --no-daemon assembleFossDebug
+        run: bash ./gradlew --no-daemon assembleFossDebug -PondaCompileSdk=36
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
