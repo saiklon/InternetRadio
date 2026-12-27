@@ -50,8 +50,8 @@ android {
         applicationId = "com.saiklon.onda"
         minSdk = 26
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.2.0-design"
+        versionCode = 22
+        versionName = "0.3.0"
 
         if (System.getenv("IS_NIGHTLY_BUILD") == "true") {
             versionCode = (versionCode ?: 18) + (System.getenv("NIGHTLY_RUN_NUMBER")?.toIntOrNull() ?: 0)

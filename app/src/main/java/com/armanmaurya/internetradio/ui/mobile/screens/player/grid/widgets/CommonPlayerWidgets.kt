@@ -10,6 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -106,12 +107,8 @@ class CollapseWidget<T : Enum<T>, D>(
 ) {
     @Composable
     override fun SharedTransitionScope.Content(widget: PlacedWidget<T>, data: D) {
-        FilledTonalIconButton(
+        IconButton(
             onClick = { onCollapse(data) },
-            shapes = IconButtonShapes(
-                shape = RoundedCornerShape(12.dp),
-                pressedShape = RoundedCornerShape(6.dp)
-            ),
             modifier = Modifier.fillMaxSize()
         ) {
             Icon(
@@ -140,20 +137,22 @@ private fun SkipIconButton(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
-    val shapes = IconButtonDefaults.shapes(
-        shape = IconButtonDefaults.mediumRoundShape,
-        pressedShape = IconButtonDefaults.mediumPressedShape
-    )
-    when (style) {
-        SkipButtonStyle.FILLED -> FilledIconButton(
-            onClick = onClick, enabled = enabled, shapes = shapes, modifier = modifier, content = content
-        )
-        SkipButtonStyle.TONAL -> FilledTonalIconButton(
-            onClick = onClick, enabled = enabled, shapes = shapes, modifier = modifier, content = content
-        )
-        SkipButtonStyle.STANDARD -> IconButton(
-            onClick = onClick, enabled = enabled, shapes = shapes, modifier = modifier, content = content
-        )
+    val shapes = IconButtonDefaults.shapes(shape = CircleShape, pressedShape = RoundedCornerShape(18.dp))
+    Box(modifier = modifier, contentAlignment = Alignment.Center) {
+        val compact = Modifier.size(52.dp)
+        when (style) {
+            SkipButtonStyle.FILLED -> FilledIconButton(
+                onClick = onClick, enabled = enabled, shapes = shapes, modifier = compact, content = content
+            )
+            SkipButtonStyle.TONAL -> IconButton(
+                onClick = onClick, enabled = enabled, shapes = shapes,
+                modifier = compact.border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+                content = content
+            )
+            SkipButtonStyle.STANDARD -> IconButton(
+                onClick = onClick, enabled = enabled, shapes = shapes, modifier = compact, content = content
+            )
+        }
     }
 }
 
@@ -162,7 +161,7 @@ private fun PlayButtonShape.toggleShapes(): IconToggleButtonShapes = when (this)
     PlayButtonShape.ROUND -> IconButtonDefaults.toggleableShapes(
         shape = RoundedCornerShape(50),
         pressedShape = RoundedCornerShape(22.dp),
-        checkedShape = RoundedCornerShape(24.dp)
+        checkedShape = CircleShape
     )
     PlayButtonShape.SQUARE -> IconButtonDefaults.toggleableShapes(
         shape = IconButtonDefaults.mediumSquareShape,
@@ -229,7 +228,7 @@ class PlayPauseWidget<T : Enum<T>, D>(
     override fun SharedTransitionScope.Content(widget: PlacedWidget<T>, data: D) {
         val isPlaying by remember(data) { isPlayingFlow(data) }.collectAsStateWithLifecycle(initialValue = false)
         val isLoading by remember(data) { isLoadingFlow(data) }.collectAsStateWithLifecycle(initialValue = false)
-        val iconSize = if (widget.rowSpan >= 2) 48.dp else 32.dp
+        val iconSize = if (widget.rowSpan >= 2) 40.dp else 30.dp
 
         val shapes = widget.setting(CommonWidgetSettings.playButtonShape).toggleShapes()
         val icon: @Composable () -> Unit = {
@@ -246,34 +245,35 @@ class PlayPauseWidget<T : Enum<T>, D>(
                 )
             }
         }
-        // Playing keeps the resting colors so the expressive shape morph alone signals state.
-        when (widget.setting(CommonWidgetSettings.playButtonStyle)) {
-            PlayButtonStyle.FILLED -> FilledIconToggleButton(
-                checked = isPlaying,
-                onCheckedChange = { onTogglePlayPause(data) },
-                shapes = shapes,
-                colors = IconButtonDefaults.filledIconToggleButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary,
-                    checkedContainerColor = MaterialTheme.colorScheme.primary,
-                    checkedContentColor = MaterialTheme.colorScheme.onPrimary
-                ),
-                modifier = Modifier.fillMaxSize(),
-                content = icon
-            )
-            PlayButtonStyle.TONAL -> FilledTonalIconToggleButton(
-                checked = isPlaying,
-                onCheckedChange = { onTogglePlayPause(data) },
-                shapes = shapes,
-                colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                    checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                ),
-                modifier = Modifier.fillMaxSize(),
-                content = icon
-            )
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            when (widget.setting(CommonWidgetSettings.playButtonStyle)) {
+                PlayButtonStyle.FILLED -> FilledIconToggleButton(
+                    checked = isPlaying,
+                    onCheckedChange = { onTogglePlayPause(data) },
+                    shapes = shapes,
+                    colors = IconButtonDefaults.filledIconToggleButtonColors(
+                        containerColor = MaterialTheme.colorScheme.inverseSurface,
+                        contentColor = MaterialTheme.colorScheme.inverseOnSurface,
+                        checkedContainerColor = MaterialTheme.colorScheme.primary,
+                        checkedContentColor = MaterialTheme.colorScheme.onPrimary
+                    ),
+                    modifier = Modifier.size(if (widget.rowSpan >= 2) 88.dp else 52.dp),
+                    content = icon
+                )
+                PlayButtonStyle.TONAL -> FilledTonalIconToggleButton(
+                    checked = isPlaying,
+                    onCheckedChange = { onTogglePlayPause(data) },
+                    shapes = shapes,
+                    colors = IconButtonDefaults.filledTonalIconToggleButtonColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    ),
+                    modifier = Modifier.size(if (widget.rowSpan >= 2) 88.dp else 52.dp),
+                    content = icon
+                )
+            }
         }
     }
 
@@ -381,7 +381,7 @@ class SleepTimerWidget<T : Enum<T>, D>(
             )
         }
 
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             AnimatedVisibility(
                 visible = !showDialog,
                 enter = fadeIn(tween(300)),
@@ -390,8 +390,8 @@ class SleepTimerWidget<T : Enum<T>, D>(
                 FilledTonalIconButton(
                     onClick = { showDialog = true },
                     shapes = IconButtonShapes(
-                        shape = RoundedCornerShape(16.dp),
-                        pressedShape = RoundedCornerShape(10.dp)
+                        shape = CircleShape,
+                        pressedShape = RoundedCornerShape(18.dp)
                     ),
                     modifier = Modifier
                         .sharedBounds(
@@ -402,7 +402,7 @@ class SleepTimerWidget<T : Enum<T>, D>(
                             boundsTransform = { _, _ -> tween(durationMillis = 350) },
                             clipInOverlayDuringTransition = OverlayClip(RoundedCornerShape(16.dp))
                         )
-                        .fillMaxSize()
+                        .size(48.dp)
                 ) {
                     if (activeEndTime != null && remainingTime > 0L) {
                         Box(contentAlignment = Alignment.Center) {

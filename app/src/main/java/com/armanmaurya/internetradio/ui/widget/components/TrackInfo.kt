@@ -26,7 +26,7 @@ fun NowPlayingTrackInfo(
             style = TextStyle(
                 color = titleColor ?: GlanceTheme.colors.onSurface,
                 fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
+                fontSize = 15.sp
             ),
             maxLines = 1
         )

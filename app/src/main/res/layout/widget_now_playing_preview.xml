@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="72dp"
+    android:layout_height="100dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
     android:background="@drawable/widget_preview_background"
@@ -16,8 +16,7 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:layout_gravity="center"
-            android:src="@drawable/ic_launcher_foreground"
-            android:tint="@color/widget_icon_tint"
+            android:src="@drawable/ic_onda_launcher"
             android:contentDescription="@null" />
     </FrameLayout>
 

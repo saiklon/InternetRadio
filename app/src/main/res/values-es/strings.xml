@@ -422,7 +422,7 @@
     <string name="review_rate_now">Calificar ahora</string>
     <string name="review_star_github">Dar una estrella en GitHub</string>
     <string name="review_no_thanks">No, gracias</string>
-    <string name="widget_preview_title">Internet Radio</string>
+    <string name="widget_preview_title">ONDA</string>
     <string name="widget_preview_artist">Ahora sonando</string>
     <string name="widget_description">Acceso rápido a reproducción y controles de la radio</string>
     <string name="widget_nothing_playing">Nada en reproducción</string>
@@ -774,4 +774,6 @@
     <string name="account_resend_in">Reenviar código en %1$ds</string>
     <string name="account_change_email">Cambiar correo electrónico</string>
     <string name="account_loading">Cargando</string>
+    <string name="settings_widget_pin_title">Añadir ONDA a la pantalla de inicio</string>
+    <string name="settings_widget_pin_fallback">Mantén pulsada la pantalla de inicio, abre Widgets y selecciona ONDA.</string>
 </resources>

@@ -913,9 +913,12 @@ internal fun MiniPlayerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(72.dp)
+                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .padding(
-                        start = 16.dp + cutoutLeftPadding,
-                        end = 16.dp + cutoutRightPadding
+                        start = 8.dp + cutoutLeftPadding,
+                        end = 8.dp + cutoutRightPadding
                     ),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -980,11 +983,18 @@ internal fun MiniPlayerContent(
                     }
                 }
 
-                FilledIconButton(onClick = onTogglePlayPause, modifier = Modifier.size(52.dp)) {
+                FilledIconButton(
+                    onClick = onTogglePlayPause,
+                    modifier = Modifier.size(48.dp),
+                    colors = androidx.compose.material3.IconButtonDefaults.filledIconButtonColors(
+                        containerColor = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.inverseSurface,
+                        contentColor = if (isPlaying) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.inverseOnSurface
+                    )
+                ) {
                     if (isLoading) {
                         LoadingIndicator(
                             modifier = Modifier.size(24.dp),
-                            color = MaterialTheme.colorScheme.onPrimary
+                            color = androidx.compose.material3.LocalContentColor.current
                         )
                     } else {
                         Icon(

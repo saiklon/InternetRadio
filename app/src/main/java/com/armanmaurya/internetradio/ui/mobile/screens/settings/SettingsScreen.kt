@@ -410,6 +410,7 @@ private fun AppearanceSection(
     middleShape: RoundedCornerShape,
     bottomShape: RoundedCornerShape
 ) {
+    val context = LocalContext.current
     val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val isDynamicActive = isDynamicColorSupported && uiState.useDynamicColor
     val darkTheme = when (uiState.themeMode) {
@@ -502,6 +503,20 @@ private fun AppearanceSection(
             title = stringResource(R.string.settings_widget_appearance_title),
             icon = Icons.Default.Widgets,
             onClick = onOpenWidgetConfig,
+            shape = middleShape
+        )
+        androidx.compose.foundation.layout.Spacer(modifier = Modifier.height(2.dp))
+        Item(
+            title = stringResource(R.string.settings_widget_pin_title),
+            icon = Icons.Default.Widgets,
+            onClick = {
+                val manager = android.appwidget.AppWidgetManager.getInstance(context)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && manager.isRequestPinAppWidgetSupported) {
+                    manager.requestPinAppWidget(android.content.ComponentName(context, com.armanmaurya.internetradio.ui.widget.NowPlayingWidgetReceiver::class.java), null, null)
+                } else {
+                    android.widget.Toast.makeText(context, R.string.settings_widget_pin_fallback, android.widget.Toast.LENGTH_LONG).show()
+                }
+            },
             shape = bottomShape
         )
     }

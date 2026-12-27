@@ -7,6 +7,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
+import androidx.glance.background
+import androidx.glance.appwidget.cornerRadius
+import androidx.glance.layout.Box
+import androidx.glance.unit.ColorProvider
+import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceTheme
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
@@ -81,9 +86,9 @@ fun PlayerContent(state: NowPlayingWidgetState, modifier: GlanceModifier) {
         state.stationName != state.title
     val showStationFloating = state.isCoverArtFetched && state.stationThumbnail != null
     val twoCellArtDimension = if (showStationBottom) {
-        androidx.compose.ui.unit.max(40.dp, size.height - 90.dp)
+        androidx.compose.ui.unit.max(40.dp, size.height - 90.dp).coerceAtMost(84.dp)
     } else {
-        androidx.compose.ui.unit.max(48.dp, size.height - 68.dp)
+        androidx.compose.ui.unit.max(48.dp, size.height - 68.dp).coerceAtMost(92.dp)
     }
 
     val rootModifier = modifier.clickableNoRipple(openAppAction)
@@ -241,7 +246,7 @@ fun WidgetControls(
         if (showExtraControls && state.hasPrev) {
             Image(
                 provider = ImageProvider(R.drawable.ic_widget_prev),
-                contentDescription = "Previous",
+                contentDescription = LocalContext.current.getString(R.string.player_cd_previous),
                 colorFilter = iconFilter,
                 modifier = GlanceModifier.size(36.dp).clickableNoRipple(prevAction)
             )
@@ -249,23 +254,25 @@ fun WidgetControls(
             androidx.glance.layout.Spacer(modifier = GlanceModifier.width(36.dp))
         }
 
-        Image(
-            provider = ImageProvider(
-                if (state.isPlaying) R.drawable.ic_widget_pause
-                else R.drawable.ic_widget_play
-            ),
-            contentDescription = if (state.isPlaying) "Pause" else "Play",
-            colorFilter = iconFilter,
-            modifier = GlanceModifier
-                .size(40.dp)
-                .padding(horizontal = 4.dp)
-                .clickableNoRipple(playPauseAction)
-        )
+        Box(
+            modifier = GlanceModifier.size(44.dp)
+                .background(ColorProvider(if (state.isPlaying) Color(0xFFFF784F) else Color(0xFFF5F5F2)))
+                .cornerRadius(24.dp)
+                .clickableNoRipple(playPauseAction),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                provider = ImageProvider(if (state.isPlaying) R.drawable.ic_widget_pause else R.drawable.ic_widget_play),
+                contentDescription = LocalContext.current.getString(if (state.isPlaying) R.string.player_cd_pause else R.string.player_cd_play),
+                colorFilter = androidx.glance.ColorFilter.tint(ColorProvider(Color(0xFF151515))),
+                modifier = GlanceModifier.size(30.dp)
+            )
+        }
 
         if (showExtraControls && state.hasNext) {
             Image(
                 provider = ImageProvider(R.drawable.ic_widget_next),
-                contentDescription = "Next",
+                contentDescription = LocalContext.current.getString(R.string.player_cd_next),
                 colorFilter = iconFilter,
                 modifier = GlanceModifier.size(36.dp).clickableNoRipple(nextAction)
             )

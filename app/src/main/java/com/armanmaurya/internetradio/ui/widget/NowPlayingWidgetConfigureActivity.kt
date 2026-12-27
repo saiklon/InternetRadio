@@ -274,16 +274,16 @@ fun WidgetConfigureScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     // Widget Mockup Card
-                    val baseBgColor = effectiveBgColor ?: MaterialTheme.colorScheme.surfaceContainer
+                    val baseBgColor = effectiveBgColor ?: Color(0xFF151515)
                     val widgetBgColor = baseBgColor.copy(alpha = alpha)
-                    val titleColor = effectiveTitleColor ?: MaterialTheme.colorScheme.onSurface
-                    val artistColor = effectiveArtistColor ?: MaterialTheme.colorScheme.onSurfaceVariant
+                    val titleColor = effectiveTitleColor ?: Color(0xFFF5F5F2)
+                    val artistColor = effectiveArtistColor ?: Color(0xFFACACAC)
 
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(86.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .height(104.dp)
+                            .clip(RoundedCornerShape(24.dp))
                             .background(widgetBgColor)
                             .padding(8.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -292,7 +292,7 @@ fun WidgetConfigureScreen(
                         Box(
                             modifier = Modifier
                                 .size(70.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(14.dp))
                                 .background(MaterialTheme.colorScheme.surfaceVariant),
                             contentAlignment = Alignment.Center
                         ) {
@@ -305,9 +305,9 @@ fun WidgetConfigureScreen(
                                 )
                             } else {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_launcher_foreground),
+                                    painter = painterResource(R.drawable.ic_onda_launcher),
                                     contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
+                                    tint = Color.Unspecified,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
@@ -388,8 +388,8 @@ fun WidgetConfigureScreen(
                                         if (isPlaying) R.drawable.ic_widget_pause else R.drawable.ic_widget_play
                                     ),
                                     contentDescription = if (isPlaying) "Pause" else "Play",
-                                    tint = titleColor,
-                                    modifier = Modifier.size(40.dp).padding(horizontal = 4.dp)
+                                    tint = Color(0xFF151515),
+                                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(24.dp)).background(if (isPlaying) Color(0xFFFF784F) else Color(0xFFF5F5F2)).padding(8.dp)
                                 )
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Icon(

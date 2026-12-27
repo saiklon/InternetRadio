@@ -510,23 +510,18 @@ object StationTitleWidget : PlayerWidget<StationWidgetType, StationPlayerData>(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    shape = RoundedCornerShape(20.dp)
-                )
-                .clip(RoundedCornerShape(16.dp))
-                .padding(horizontal = 14.dp),
+                .padding(horizontal = 10.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             val marquee = widget.setting(CommonWidgetSettings.marquee)
             Text(
                 text = stationName,
-                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan).copy(fontFamily = com.armanmaurya.internetradio.ui.shared.theme.OndaDisplayFont),
+                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = widget.setting(CommonWidgetSettings.textAlign).textAlign,
                 maxLines = 1,
                 overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                fontWeight = FontWeight.Normal,
+                fontWeight = FontWeight.SemiBold,
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(if (marquee) Modifier.basicMarquee(iterations = Int.MAX_VALUE) else Modifier)

@@ -28,7 +28,7 @@ fun ArtWork(
     if (art != null) {
         Box(
             modifier = modifier
-                .cornerRadius(8.dp)
+                .cornerRadius(14.dp)
                 .background(GlanceTheme.colors.surfaceVariant),
             contentAlignment = Alignment.BottomStart
         ) {
@@ -36,7 +36,7 @@ fun ArtWork(
                 provider = art,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = GlanceModifier.fillMaxSize().cornerRadius(8.dp)
+                modifier = GlanceModifier.fillMaxSize().cornerRadius(14.dp)
             )
             if (showStationFloating && stationArt != null) {
                 Box(
@@ -63,14 +63,13 @@ fun ArtWork(
         }
     } else {
         Box(
-            modifier = modifier.background(GlanceTheme.colors.surfaceVariant).cornerRadius(8.dp),
+            modifier = modifier.background(GlanceTheme.colors.surfaceVariant).cornerRadius(14.dp),
             contentAlignment = Alignment.Center
         ) {
             Image(
-                provider = ImageProvider(R.drawable.ic_launcher_foreground),
+                provider = ImageProvider(R.drawable.ic_onda_launcher),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                colorFilter = androidx.glance.ColorFilter.tint(GlanceTheme.colors.primary),
                 modifier = GlanceModifier.fillMaxSize()
             )
         }

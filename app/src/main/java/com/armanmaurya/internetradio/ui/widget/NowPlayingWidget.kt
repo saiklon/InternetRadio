@@ -175,7 +175,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                     androidx.compose.ui.graphics.Color(precomputedBgColorInt).copy(alpha = widgetAlpha)
                 )
             } else {
-                val base = dynamicBgColor ?: GlanceTheme.colors.widgetBackground
+                val base = dynamicBgColor ?: androidx.glance.unit.ColorProvider(androidx.compose.ui.graphics.Color(0xFF151515))
                 val resolved = base.getColor(context)
                 androidx.glance.unit.ColorProvider(resolved.copy(alpha = widgetAlpha))
             }
@@ -188,7 +188,7 @@ class NowPlayingWidget : GlanceAppWidget() {
             } else if (precomputedTitleColorInt != null) {
                 androidx.glance.unit.ColorProvider(androidx.compose.ui.graphics.Color(precomputedTitleColorInt))
             } else {
-                dynamicTitleColor ?: GlanceTheme.colors.onSurface
+                dynamicTitleColor ?: androidx.glance.unit.ColorProvider(androidx.compose.ui.graphics.Color(0xFFF5F5F2))
             }
 
             val artistColor = if (precomputedArtistColorInt != null && precomputedDayArtistColorInt != null) {
@@ -199,7 +199,7 @@ class NowPlayingWidget : GlanceAppWidget() {
             } else if (precomputedArtistColorInt != null) {
                 androidx.glance.unit.ColorProvider(androidx.compose.ui.graphics.Color(precomputedArtistColorInt))
             } else {
-                dynamicArtistColor ?: GlanceTheme.colors.onSurfaceVariant
+                dynamicArtistColor ?: androidx.glance.unit.ColorProvider(androidx.compose.ui.graphics.Color(0xFFACACAC))
             }
 
             val state = NowPlayingWidgetState(
@@ -226,7 +226,7 @@ class NowPlayingWidget : GlanceAppWidget() {
                         .fillMaxSize()
                         .appWidgetBackground()
                         .background(bgColor)
-                        .cornerRadius(8.dp)
+                        .cornerRadius(24.dp)
                         .padding(horizontal = 8.dp, vertical = 8.dp)
                 )
             }
