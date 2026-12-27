@@ -475,6 +475,7 @@ object PlayerGridDefaults {
     private fun buildPortraitStationWidgets(spec: GridSpec): List<PlacedWidget<StationWidgetType>> {
         val cols = spec.columns
         val rows = spec.rows
+        val transportRows = if (rows >= 11) 2 else 1
         val includeModeBottom = rows >= 10
         val includeVolumeRow = rows >= 12
         val waveRows = when {
@@ -482,7 +483,7 @@ object PlayerGridDefaults {
             rows >= 14 -> 2
             else -> 1
         }
-        val fixedBelowHeader = 1 + 1 + waveRows + (if (includeVolumeRow) 1 else 0) + 1 + (if (includeModeBottom) 1 else 0)
+        val fixedBelowHeader = 1 + 1 + waveRows + (if (includeVolumeRow) 1 else 0) + transportRows + (if (includeModeBottom) 1 else 0)
         val maxArtRows = if (cols >= 7) 7 else 6
         val artRows = (rows - 1 - fixedBelowHeader).coerceIn(2, maxArtRows)
         val artCols = if (cols >= 8) cols - 2 else cols
@@ -500,7 +501,7 @@ object PlayerGridDefaults {
         val waveRow = trackRow + 1
         val volRow = waveRow + waveRows
         val ctrlRow = volRow + (if (includeVolumeRow) 1 else 0)
-        val modeRow = ctrlRow + 1
+        val modeRow = ctrlRow + transportRows
 
         val widgets = mutableListOf(
             PlacedWidget("st_collapse", StationWidgetType.COLLAPSE, 0, 0, 0, 1, 1),
@@ -521,7 +522,7 @@ object PlayerGridDefaults {
             widgets += PlacedWidget("st_vol", StationWidgetType.VOLUME, 0, cols - 1, waveRow, 1, 1)
         }
 
-        widgets.addStationTransportRow(page = 0, startCol = 0, widthCols = cols, row = ctrlRow)
+        widgets.addStationTransportRow(page = 0, startCol = 0, widthCols = cols, row = ctrlRow, rowSpan = transportRows)
         if (includeModeBottom) {
             widgets += PlacedWidget("st_mode", StationWidgetType.MODE_SWITCHER, 0, 0, modeRow, cols, 1)
         }
@@ -538,10 +539,11 @@ object PlayerGridDefaults {
     private fun buildPortraitRecordingWidgets(spec: GridSpec): List<PlacedWidget<RecordingWidgetType>> {
         val cols = spec.columns
         val rows = spec.rows
+        val transportRows = if (rows >= 11) 2 else 1
         val includeModeBottom = rows >= 10
         val includeVolumeRow = rows >= 13
         val waveRows = if (rows >= 15) 2 else 1
-        val fixedBelowHeader = 1 + 1 + 1 + waveRows + (if (includeVolumeRow) 1 else 0) + 1 + (if (includeModeBottom) 1 else 0)
+        val fixedBelowHeader = 1 + 1 + 1 + waveRows + (if (includeVolumeRow) 1 else 0) + transportRows + (if (includeModeBottom) 1 else 0)
         val maxArtRows = if (cols >= 7) 7 else 6
         val artRows = (rows - 1 - fixedBelowHeader).coerceIn(2, maxArtRows)
         val artCols = if (cols >= 8) cols - 2 else cols
@@ -553,7 +555,7 @@ object PlayerGridDefaults {
         val waveRow = seekRow + 1
         val volRow = waveRow + waveRows
         val ctrlRow = volRow + (if (includeVolumeRow) 1 else 0)
-        val modeRow = ctrlRow + 1
+        val modeRow = ctrlRow + transportRows
 
         val widgets = mutableListOf(
             PlacedWidget("rec_collapse", RecordingWidgetType.COLLAPSE, 0, 0, 0, 1, 1),
@@ -576,7 +578,7 @@ object PlayerGridDefaults {
             widgets += PlacedWidget("rec_vol", RecordingWidgetType.VOLUME, 0, cols - 1, waveRow, 1, 1)
         }
 
-        widgets.addRecordingTransportRow(page = 0, startCol = 0, widthCols = cols, row = ctrlRow)
+        widgets.addRecordingTransportRow(page = 0, startCol = 0, widthCols = cols, row = ctrlRow, rowSpan = transportRows)
         if (includeModeBottom) {
             widgets += PlacedWidget("rec_mode", RecordingWidgetType.MODE_SWITCHER, 0, 0, modeRow, cols, 1)
         } else {

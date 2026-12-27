@@ -3,6 +3,9 @@ package com.armanmaurya.internetradio.ui.shared.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -40,6 +43,11 @@ fun InternetRadioTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = OndaMobileTypography,
+        shapes = Shapes(
+            extraSmall = RoundedCornerShape(6.dp), small = RoundedCornerShape(10.dp),
+            medium = RoundedCornerShape(16.dp), large = RoundedCornerShape(24.dp),
+            extraLarge = RoundedCornerShape(32.dp)
+        ),
         content = content
     )
 }

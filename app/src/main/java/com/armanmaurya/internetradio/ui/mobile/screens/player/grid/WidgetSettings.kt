@@ -263,7 +263,7 @@ object CommonWidgetSettings {
         key = "style",
         titleRes = R.string.player_widget_setting_style,
         options = SkipButtonStyle.entries,
-        default = SkipButtonStyle.FILLED,
+        default = SkipButtonStyle.TONAL,
         labelRes = { it.labelRes }
     )
 
@@ -287,7 +287,7 @@ object CommonWidgetSettings {
         key = "corner",
         titleRes = R.string.player_widget_setting_corner,
         options = ArtworkCorner.entries,
-        default = ArtworkCorner.MEDIUM,
+        default = ArtworkCorner.LARGE,
         labelRes = { it.labelRes }
     )
 
@@ -357,7 +357,7 @@ object CommonWidgetSettings {
         key = "text_size",
         titleRes = R.string.player_widget_setting_text_size,
         options = TitleTextSize.entries,
-        default = TitleTextSize.MEDIUM,
+        default = TitleTextSize.LARGE,
         labelRes = { it.labelRes }
     )
 

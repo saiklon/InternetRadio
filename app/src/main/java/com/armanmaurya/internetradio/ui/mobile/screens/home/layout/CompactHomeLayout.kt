@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -69,11 +70,11 @@ internal fun CompactHomeLayout(
             .padding(innerPadding)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(text = "ONDA", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onSurface)
-            Text(text = ".", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
+            Text(text = "ONDA", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(text = ".", style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
         }
         ScrollableTabRow(
             selectedTabIndex = pagerState.currentPage,
@@ -95,7 +96,7 @@ internal fun CompactHomeLayout(
                     val currentContentWidth = tabWidths.getOrElse(pagerPage) { 0.dp }
                     val targetContentWidth = tabWidths.getOrElse(targetPage) { 0.dp }
 
-                    val indicatorWidth = lerp(currentContentWidth, targetContentWidth, fraction.absoluteValue) + 32.dp
+                    val indicatorWidth = lerp(currentContentWidth, targetContentWidth, fraction.absoluteValue)
                     val indicatorOffset = lerp(currentTabPosition.left, targetTabPosition.left, fraction.absoluteValue)
                     val tabWidth = lerp(currentTabPosition.width, targetTabPosition.width, fraction.absoluteValue)
 
@@ -106,22 +107,8 @@ internal fun CompactHomeLayout(
                             .wrapContentSize(Alignment.BottomStart)
                             .offset(x = indicatorOffset + (tabWidth - indicatorWidth) / 2)
                             .width(indicatorWidth)
-                            .fillMaxHeight()
-                            .padding(vertical = 8.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                shape = RoundedCornerShape(14.dp)
-                            )
-                            .then(
-                                if (MaterialTheme.colorScheme.surfaceContainerHigh == Color.Black) {
-                                    Modifier.border(
-                                        1.dp,
-                                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f),
-                                        RoundedCornerShape(100)
-                                    )
-                                } else Modifier
-                            )
-                            .zIndex(-1f)
+                            .height(3.dp)
+                            .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp))
                     )
                 }
             },
@@ -163,7 +150,7 @@ internal fun CompactHomeLayout(
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = if (pagerState.currentPage == index)
-                                                MaterialTheme.colorScheme.onSecondaryContainer
+                                                MaterialTheme.colorScheme.primary
                                             else
                                                 MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -177,7 +164,7 @@ internal fun CompactHomeLayout(
                                     else
                                         MaterialTheme.typography.bodyMedium,
                                     color = if (pagerState.currentPage == index)
-                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                        MaterialTheme.colorScheme.onSurface
                                     else
                                         MaterialTheme.colorScheme.onSurfaceVariant
                                 )

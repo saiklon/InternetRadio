@@ -118,9 +118,10 @@ fun StationListCard(
                 indication = null,
                 onClick = onClick
             ),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(22.dp),
+        border = androidx.compose.foundation.BorderStroke(1.dp, if (isCurrentlyPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant),
         colors = CardDefaults.cardColors(
-            containerColor = if (isCurrentlyPlaying) MaterialTheme.colorScheme.secondaryContainer else CardDefaults.cardColors().containerColor
+            containerColor = if (isCurrentlyPlaying) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow
         )
     ) {
         Column {
@@ -131,10 +132,10 @@ fun StationListCard(
                 Box(
                     modifier = Modifier
                         .padding(12.dp)
-                        .size(56.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .size(60.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .then(
-                            if (isCurrentlyPlaying) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(8.dp))
+                            if (isCurrentlyPlaying) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
                             else Modifier
                         )
                 ) {

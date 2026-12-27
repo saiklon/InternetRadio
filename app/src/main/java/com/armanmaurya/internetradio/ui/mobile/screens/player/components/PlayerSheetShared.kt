@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LocalContentColor
@@ -979,16 +980,16 @@ internal fun MiniPlayerContent(
                     }
                 }
 
-                IconButton(onClick = onTogglePlayPause) {
+                FilledIconButton(onClick = onTogglePlayPause, modifier = Modifier.size(52.dp)) {
                     if (isLoading) {
                         LoadingIndicator(
                             modifier = Modifier.size(24.dp),
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = MaterialTheme.colorScheme.onPrimary
                         )
                     } else {
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = null
+                            contentDescription = stringResource(if (isPlaying) R.string.player_cd_pause else R.string.player_cd_play)
                         )
                     }
                 }

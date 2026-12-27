@@ -160,9 +160,9 @@ private fun SkipIconButton(
 @Composable
 private fun PlayButtonShape.toggleShapes(): IconToggleButtonShapes = when (this) {
     PlayButtonShape.ROUND -> IconButtonDefaults.toggleableShapes(
-        shape = IconButtonDefaults.mediumRoundShape,
-        pressedShape = IconButtonDefaults.mediumPressedShape,
-        checkedShape = IconButtonDefaults.mediumSelectedRoundShape
+        shape = RoundedCornerShape(50),
+        pressedShape = RoundedCornerShape(22.dp),
+        checkedShape = RoundedCornerShape(24.dp)
     )
     PlayButtonShape.SQUARE -> IconButtonDefaults.toggleableShapes(
         shape = IconButtonDefaults.mediumSquareShape,
@@ -229,7 +229,7 @@ class PlayPauseWidget<T : Enum<T>, D>(
     override fun SharedTransitionScope.Content(widget: PlacedWidget<T>, data: D) {
         val isPlaying by remember(data) { isPlayingFlow(data) }.collectAsStateWithLifecycle(initialValue = false)
         val isLoading by remember(data) { isLoadingFlow(data) }.collectAsStateWithLifecycle(initialValue = false)
-        val iconSize = if (widget.rowSpan >= 2) 36.dp else 28.dp
+        val iconSize = if (widget.rowSpan >= 2) 48.dp else 32.dp
 
         val shapes = widget.setting(CommonWidgetSettings.playButtonShape).toggleShapes()
         val icon: @Composable () -> Unit = {
@@ -729,8 +729,8 @@ internal fun computePcmRms(samples: FloatArray): Float {
 private fun Modifier.visualizerBackground(show: Boolean): Modifier =
     if (show) {
         background(
-            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-            shape = RoundedCornerShape(16.dp)
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = RoundedCornerShape(20.dp)
         ).clip(RoundedCornerShape(16.dp))
     } else {
         clip(RoundedCornerShape(16.dp))

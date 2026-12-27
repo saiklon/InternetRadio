@@ -28,8 +28,8 @@ fun Section(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge.copy(fontFamily = com.armanmaurya.internetradio.ui.shared.theme.OndaDisplayFont),
+                color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .weight(1f)
                     .padding(horizontal = 4.dp, vertical = 8.dp)

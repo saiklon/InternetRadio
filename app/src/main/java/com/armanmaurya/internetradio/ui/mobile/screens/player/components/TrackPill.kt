@@ -78,7 +78,7 @@ fun SharedTransitionScope.TrackPill(
             exit = fadeOut(tween(300)),
             modifier = if (fillHeight) Modifier.fillMaxSize() else Modifier
         ) {
-            val pillShape = RoundedCornerShape(16.dp)
+            val pillShape = RoundedCornerShape(20.dp)
             Row(
                 modifier = Modifier
                     .sharedBounds(
@@ -91,7 +91,7 @@ fun SharedTransitionScope.TrackPill(
                     )
                     .then(if (fillHeight) Modifier.fillMaxSize() else Modifier.fillMaxWidth())
                     .background(
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         shape = pillShape
                     )
                     .clip(pillShape)
@@ -146,7 +146,7 @@ fun SharedTransitionScope.TrackPill(
                 Text(
                     text = displayTrack,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Start,
                     maxLines = 1,
                     modifier = Modifier

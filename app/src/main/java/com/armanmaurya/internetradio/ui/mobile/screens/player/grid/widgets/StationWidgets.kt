@@ -206,8 +206,8 @@ object StationTimerInfoWidget : PlayerWidget<StationWidgetType, StationPlayerDat
                     if (isShowingTimer) {
                         Text(
                             text = timerString,
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
+                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = com.armanmaurya.internetradio.ui.shared.theme.OndaDisplayFont, fontSize = 15.sp),
+                            fontWeight = FontWeight.Normal,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
                             maxLines = 1
                         )
@@ -511,8 +511,8 @@ object StationTitleWidget : PlayerWidget<StationWidgetType, StationPlayerData>(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    shape = RoundedCornerShape(16.dp)
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    shape = RoundedCornerShape(20.dp)
                 )
                 .clip(RoundedCornerShape(16.dp))
                 .padding(horizontal = 14.dp),
@@ -521,12 +521,12 @@ object StationTitleWidget : PlayerWidget<StationWidgetType, StationPlayerData>(
             val marquee = widget.setting(CommonWidgetSettings.marquee)
             Text(
                 text = stationName,
-                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan),
+                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan).copy(fontFamily = com.armanmaurya.internetradio.ui.shared.theme.OndaDisplayFont),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = widget.setting(CommonWidgetSettings.textAlign).textAlign,
                 maxLines = 1,
                 overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Normal,
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(if (marquee) Modifier.basicMarquee(iterations = Int.MAX_VALUE) else Modifier)

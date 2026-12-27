@@ -229,33 +229,33 @@ private const val GREYSCALE_TOLERANCE = 20
 
 
 private val ondaDarkScheme = darkColorScheme(
-    primary = Color(0xFFFF784F), onPrimary = Color(0xFF101211),
+    primary = Color(0xFFFF784F), onPrimary = Color(0xFF090909),
     primaryContainer = Color(0xFF51291D), onPrimaryContainer = Color(0xFFFFDBCE),
-    secondary = Color(0xFFC1C8C0), onSecondary = Color(0xFF202420),
-    secondaryContainer = Color(0xFF303630), onSecondaryContainer = Color(0xFFF4F2ED),
-    tertiary = Color(0xFFB2C7BC), onTertiary = Color(0xFF12352A),
-    tertiaryContainer = Color(0xFF254238), onTertiaryContainer = Color(0xFFDEF1E8),
-    background = Color(0xFF101211), onBackground = Color(0xFFF4F2ED),
-    surface = Color(0xFF101211), onSurface = Color(0xFFF4F2ED),
-    surfaceVariant = Color(0xFF303630), onSurfaceVariant = Color(0xFFB6BEB6),
-    surfaceTint = Color(0xFFFF784F), outline = Color(0xFF858D85), outlineVariant = Color(0xFF343B35),
-    surfaceContainerLowest = Color(0xFF0A0C0B), surfaceContainerLow = Color(0xFF141715),
-    surfaceContainer = Color(0xFF1C201F), surfaceContainerHigh = Color(0xFF252A27),
-    surfaceContainerHighest = Color(0xFF303630), surfaceBright = Color(0xFF333935),
-    surfaceDim = Color(0xFF101211), inverseSurface = Color(0xFFF4F2ED),
-    inverseOnSurface = Color(0xFF101211), inversePrimary = Color(0xFF99401F)
+    secondary = Color(0xFFCDCDCD), onSecondary = Color(0xFF191919),
+    secondaryContainer = Color(0xFF282828), onSecondaryContainer = Color(0xFFF5F5F2),
+    tertiary = Color(0xFFBBBBBB), onTertiary = Color(0xFF222222),
+    tertiaryContainer = Color(0xFF333333), onTertiaryContainer = Color(0xFFF4F4F4),
+    background = Color(0xFF090909), onBackground = Color(0xFFF5F5F2),
+    surface = Color(0xFF090909), onSurface = Color(0xFFF5F5F2),
+    surfaceVariant = Color(0xFF282828), onSurfaceVariant = Color(0xFFB7B7B7),
+    surfaceTint = Color(0xFFFF784F), outline = Color(0xFF898989), outlineVariant = Color(0xFF393939),
+    surfaceContainerLowest = Color(0xFF000000), surfaceContainerLow = Color(0xFF101010),
+    surfaceContainer = Color(0xFF191919), surfaceContainerHigh = Color(0xFF222222),
+    surfaceContainerHighest = Color(0xFF282828), surfaceBright = Color(0xFF313131),
+    surfaceDim = Color(0xFF090909), inverseSurface = Color(0xFFF5F5F2),
+    inverseOnSurface = Color(0xFF090909), inversePrimary = Color(0xFF99401F)
 )
 
 private val ondaLightScheme = lightColorScheme(
     primary = Color(0xFF9E3A19), onPrimary = Color.White,
     primaryContainer = Color(0xFFFFDBCE), onPrimaryContainer = Color(0xFF66210A),
-    secondary = Color(0xFF505A52), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE0E6DF), onSecondaryContainer = Color(0xFF222822),
-    background = Color(0xFFF4F2ED), onBackground = Color(0xFF101211),
-    surface = Color(0xFFF4F2ED), onSurface = Color(0xFF101211),
-    surfaceVariant = Color(0xFFE1E5DF), onSurfaceVariant = Color(0xFF4F5850),
-    outline = Color(0xFF727A72), outlineVariant = Color(0xFFC9CFC7),
-    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF2F0EB),
-    surfaceContainer = Color(0xFFEAECE6), surfaceContainerHigh = Color(0xFFE2E5DF),
-    surfaceContainerHighest = Color(0xFFD8DDD5)
+    secondary = Color(0xFF505050), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE5E5E5), onSecondaryContainer = Color(0xFF222222),
+    background = Color(0xFFF5F5F2), onBackground = Color(0xFF090909),
+    surface = Color(0xFFF5F5F2), onSurface = Color(0xFF090909),
+    surfaceVariant = Color(0xFFE8E8E8), onSurfaceVariant = Color(0xFF525252),
+    outline = Color(0xFF777777), outlineVariant = Color(0xFFC9C9C9),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF5F5F5),
+    surfaceContainer = Color(0xFFEEEEEE), surfaceContainerHigh = Color(0xFFE6E6E6),
+    surfaceContainerHighest = Color(0xFFDADADA)
 )

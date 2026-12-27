@@ -253,6 +253,8 @@ fun RadioSearchBar(
             )
         },
         expanded = isSearchExpanded,
+        shape = MaterialTheme.shapes.extraLarge,
+        colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         onExpandedChange = onExpandedChange,
         modifier = modifier
             .fillMaxWidth()

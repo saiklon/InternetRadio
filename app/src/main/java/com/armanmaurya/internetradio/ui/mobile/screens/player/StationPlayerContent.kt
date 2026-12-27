@@ -523,17 +523,31 @@ internal fun StationArtworkContent(
 
 @Composable
 private fun StationFallbackArtwork(modifier: Modifier = Modifier) {
+    val dotColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)
+    val waveColor = MaterialTheme.colorScheme.primary
     Box(
         contentAlignment = Alignment.Center,
-        modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant)
+        modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
-            contentDescription = null,
-            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer { scaleX = 1.6f; scaleY = 1.6f }
-        )
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+            val step = (size.minDimension / 20f).coerceAtLeast(5f)
+            if (size.minDimension > 0) {
+                val cols = (size.width / step).toInt()
+                val rows = (size.height / step).toInt()
+                for (x in 0..cols) for (y in 0..rows) {
+                    val px = (x + 0.5f) * step
+                    val py = (y + 0.5f) * step
+                    val nx = (px - size.width / 2f) / (size.minDimension / 2f)
+                    val ny = (py - size.height / 2f) / (size.minDimension / 2f)
+                    val amplitude = 0.12f + 0.42f * kotlin.math.cos(nx * 5f).let { kotlin.math.abs(it) }
+                    val inWave = kotlin.math.abs(nx) < 0.76f && kotlin.math.abs(ny) < amplitude
+                    drawCircle(
+                        color = if (inWave) waveColor else dotColor,
+                        radius = step * if (inWave) 0.28f else 0.15f,
+                        center = androidx.compose.ui.geometry.Offset(px, py)
+                    )
+                }
+            }
+        }
     }
 }

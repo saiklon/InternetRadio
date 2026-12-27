@@ -276,12 +276,12 @@ object RecordingTitleWidget : PlayerWidget<RecordingWidgetType, RecordingPlayerD
             val marquee = widget.setting(CommonWidgetSettings.marquee)
             Text(
                 text = fileName,
-                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan),
+                style = titleTextStyle(widget.setting(CommonWidgetSettings.titleTextSize), widget.rowSpan).copy(fontFamily = com.armanmaurya.internetradio.ui.shared.theme.OndaDisplayFont),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = widget.setting(CommonWidgetSettings.textAlign).textAlign,
                 maxLines = 1,
                 overflow = if (marquee) TextOverflow.Clip else TextOverflow.Ellipsis,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Normal,
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(if (marquee) Modifier.basicMarquee(iterations = Int.MAX_VALUE) else Modifier)
