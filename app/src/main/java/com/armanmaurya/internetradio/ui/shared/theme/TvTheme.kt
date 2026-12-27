@@ -29,7 +29,7 @@ fun TvInternetRadioTheme(
     }
     val tvScheme = remember(m3Scheme) { m3Scheme.toTvColorScheme() }
 
-    M3MaterialTheme(colorScheme = m3Scheme, typography = Typography) {
+    M3MaterialTheme(colorScheme = m3Scheme, typography = OndaMobileTypography) {
         TvMaterialTheme(colorScheme = tvScheme, content = content)
     }
 }

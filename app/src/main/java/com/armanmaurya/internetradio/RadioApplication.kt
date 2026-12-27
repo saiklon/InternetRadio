@@ -26,11 +26,11 @@ class RadioApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
-        val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
-        Thread.setDefaultUncaughtExceptionHandler(
-            GlobalExceptionHandler(this, defaultHandler)
-        )
-        shortcutController.initialize()
+        if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_AUTOMOTIVE)) {
+            val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler(GlobalExceptionHandler(this, defaultHandler))
+            shortcutController.initialize()
+        }
         stationSyncScheduler.start()
     }
 

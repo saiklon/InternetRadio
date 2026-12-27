@@ -326,11 +326,14 @@ class PlaybackService : MediaLibraryService() {
         val pendingIntent = PendingIntent.getActivity(
             this, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        mediaLibrarySession = MediaLibrarySession.Builder(this, radioPlayer, sessionCallback)
+        val sessionBuilder = MediaLibrarySession.Builder(this, radioPlayer, sessionCallback)
             .setId("RadioPlaybackSession")
-            .setSessionActivity(pendingIntent)
             .setBitmapLoader(CoilBitmapLoader(this))
-            .build()
+        // AAOS hosts the playback UI; never launch the handset player from its media session.
+        if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_AUTOMOTIVE)) {
+            sessionBuilder.setSessionActivity(pendingIntent)
+        }
+        mediaLibrarySession = sessionBuilder.build()
 
         sessionCallback.activeSession = mediaLibrarySession
         sessionCallback.onVolumeBoostChanged = audioEffectsManager::setVolumeBoost

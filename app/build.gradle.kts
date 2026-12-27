@@ -95,7 +95,14 @@ android {
         create("play") {
             dimension = "store"
         }
+        create("automotive") {
+            dimension = "store"
+            minSdk = 28
+        }
     }
+
+    // The car build uses the same open-source configuration as FOSS.
+    sourceSets.getByName("automotive").java.srcDir("src/foss/java")
 
     buildTypes {
         debug {

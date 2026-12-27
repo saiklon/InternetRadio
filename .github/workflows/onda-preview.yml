@@ -24,11 +24,36 @@ jobs:
       - name: Install Android API 37
         run: |
           sdkmanager --channel=3 'platforms;android-37.0'
-      - name: Build FOSS debug APK
-        run: bash ./gradlew --no-daemon assembleFossDebug
-      - name: Upload APK
+      - name: Build mobile, TV, Android Auto and Automotive APKs
+        run: bash ./gradlew --no-daemon assembleFossDebug assembleAutomotiveDebug
+      - name: Verify Automotive merged manifest
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          manifests = glob.glob('app/build/intermediates/merged_manifests/automotiveDebug/**/AndroidManifest.xml', recursive=True)
+          if not manifests:
+              manifests = glob.glob('app/build/intermediates/merged_manifest/automotiveDebug/**/AndroidManifest.xml', recursive=True)
+          assert manifests, 'Automotive manifest missing'
+          root = ET.parse(manifests[0]).getroot()
+          ns = '{http://schemas.android.com/apk/res/android}'
+          assert any(x.get(ns+'name') == 'android.hardware.type.automotive' and x.get(ns+'required') == 'true' for x in root.findall('uses-feature'))
+          app = root.find('application')
+          assert app.get(ns+'appCategory') == 'audio'
+          assert any(x.get(ns+'name') == 'com.android.automotive' for x in app.findall('meta-data'))
+          for act in app.findall('activity') + app.findall('activity-alias'):
+              for item in act.findall('intent-filter/action'):
+                  assert item.get(ns+'name') != 'android.intent.action.MAIN', 'Unexpected automotive launcher'
+          PY
+      - name: Upload phone and TV APK
         uses: actions/upload-artifact@v4
         with:
           name: ONDA-preview-APK
           path: app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload Automotive APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ONDA-Automotive-APK
+          path: app/build/outputs/apk/automotive/debug/*.apk
           if-no-files-found: error

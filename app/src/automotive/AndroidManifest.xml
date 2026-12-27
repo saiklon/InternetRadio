@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-feature android:name="android.hardware.type.automotive" android:required="true" />
+    <application android:appCategory="audio" tools:replace="android:appCategory">
+        <meta-data android:name="com.google.android.gms.car.application" tools:node="remove" />
+        <meta-data android:name="com.android.automotive" android:resource="@xml/automotive_app_desc" />
+        <activity android:name=".ui.mobile.MobileActivity" tools:node="remove" />
+        <activity android:name=".ui.tv.TvActivity" tools:node="remove" />
+        <activity android:name=".ui.crash.CrashActivity" tools:node="remove" />
+        <activity android:name=".ui.widget.NowPlayingWidgetConfigureActivity" tools:node="remove" />
+        <service android:name=".service.screensaver.NowPlayingDreamService" tools:node="remove" />
+        <receiver android:name=".ui.widget.NowPlayingWidgetReceiver" tools:node="remove" />
+        <receiver android:name=".ui.widget.WidgetControlReceiver" tools:node="remove" />
+    </application>
+</manifest>

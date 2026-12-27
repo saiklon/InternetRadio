@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.InternetRadio" parent="Theme.AppCompat.DayNight.NoActionBar" />
+    <style name="Theme.Onda.Car" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorAccent">#FF784F</item>
+    </style>
 
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_onda_launcher</item>
         <item name="postSplashScreenTheme">@style/Theme.InternetRadio</item>
     </style>
 </resources>
