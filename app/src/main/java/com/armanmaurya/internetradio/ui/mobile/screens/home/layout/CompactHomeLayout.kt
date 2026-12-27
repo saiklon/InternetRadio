@@ -68,6 +68,13 @@ internal fun CompactHomeLayout(
             .fillMaxSize()
             .padding(innerPadding)
     ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(text = "ONDA", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onSurface)
+            Text(text = ".", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
+        }
         ScrollableTabRow(
             selectedTabIndex = pagerState.currentPage,
             edgePadding = 8.dp,
@@ -102,8 +109,8 @@ internal fun CompactHomeLayout(
                             .fillMaxHeight()
                             .padding(vertical = 8.dp)
                             .background(
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                                shape = RoundedCornerShape(100)
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                shape = RoundedCornerShape(14.dp)
                             )
                             .then(
                                 if (MaterialTheme.colorScheme.surfaceContainerHigh == Color.Black) {
@@ -156,7 +163,7 @@ internal fun CompactHomeLayout(
                                             contentDescription = null,
                                             modifier = Modifier.size(16.dp),
                                             tint = if (pagerState.currentPage == index)
-                                                MaterialTheme.colorScheme.onPrimaryContainer
+                                                MaterialTheme.colorScheme.onSecondaryContainer
                                             else
                                                 MaterialTheme.colorScheme.onSurfaceVariant
                                         )

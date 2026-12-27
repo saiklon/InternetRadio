@@ -32,3 +32,18 @@ val Typography = Typography(
     )
     */
 )
+
+/** ONDA's display face; the original Typography stays available to Android TV. */
+val OndaDisplayFont = FontFamily(androidx.compose.ui.text.font.Font(com.armanmaurya.internetradio.R.font.doto))
+
+val OndaMobileTypography = Typography.copy(
+    displayLarge = TextStyle(fontFamily = OndaDisplayFont, fontSize = 42.sp, lineHeight = 48.sp),
+    displayMedium = TextStyle(fontFamily = OndaDisplayFont, fontSize = 36.sp, lineHeight = 42.sp),
+    displaySmall = TextStyle(fontFamily = OndaDisplayFont, fontSize = 30.sp, lineHeight = 36.sp),
+    headlineLarge = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold, fontSize = 30.sp, lineHeight = 36.sp),
+    headlineMedium = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold, fontSize = 25.sp, lineHeight = 32.sp),
+    titleLarge = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 28.sp),
+    titleMedium = TextStyle(fontFamily = FontFamily.Default, fontWeight = FontWeight.Medium, fontSize = 16.sp, lineHeight = 22.sp),
+    bodyMedium = TextStyle(fontFamily = FontFamily.Default, fontSize = 14.sp, lineHeight = 20.sp),
+    labelSmall = TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp)
+)

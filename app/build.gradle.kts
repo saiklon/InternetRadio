@@ -44,14 +44,14 @@ android {
         }
     }
     namespace = "com.armanmaurya.internetradio"
-    compileSdk = 37
+    compileSdk = providers.gradleProperty("ondaCompileSdk").orNull?.toIntOrNull() ?: 37
 
     defaultConfig {
-        applicationId = "com.armanmaurya.internetradio"
+        applicationId = "com.saiklon.onda"
         minSdk = 26
         targetSdk = 36
         versionCode = 20
-        versionName = "0.10.0"
+        versionName = "0.1.0-design"
 
         if (System.getenv("IS_NIGHTLY_BUILD") == "true") {
             versionCode = (versionCode ?: 18) + (System.getenv("NIGHTLY_RUN_NUMBER")?.toIntOrNull() ?: 0)

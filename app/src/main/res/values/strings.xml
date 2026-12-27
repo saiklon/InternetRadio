@@ -3,7 +3,8 @@
     <!-- ========================================== -->
     <!-- 1. APP DEFINITION                          -->
     <!-- ========================================== -->
-    <string name="app_name">Internet Radio</string>
+    <string name="app_name">ONDA</string>
+    <string name="settings_color_onda">ONDA</string>
     <string name="version_format">Version %1$s</string>
 
     <!-- ========================================== -->

@@ -14,6 +14,10 @@ enum class AppColor(
     @StringRes val titleRes: Int,
     val previewColor: Color
 ) {
+    ONDA(
+        titleRes = R.string.settings_color_onda,
+        previewColor = Color(0xFFFF784F)
+    ),
     MONOCHROME(
         titleRes = R.string.settings_color_monochrome,
         previewColor = Color.Black
@@ -52,7 +56,9 @@ enum class AppColor(
     );
 
     private val defaultLightScheme: ColorScheme by lazy {
-        if (this == MONOCHROME) {
+        if (this == ONDA) {
+            ondaLightScheme
+        } else if (this == MONOCHROME) {
             monochromeLightScheme
         } else {
             dynamicColorScheme(
@@ -64,7 +70,9 @@ enum class AppColor(
     }
 
     private val defaultDarkScheme: ColorScheme by lazy {
-        if (this == MONOCHROME) {
+        if (this == ONDA) {
+            ondaDarkScheme
+        } else if (this == MONOCHROME) {
             monochromeDarkScheme
         } else {
             dynamicColorScheme(
@@ -218,3 +226,36 @@ fun hueOfColor(argb: Int): Float? {
 }
 
 private const val GREYSCALE_TOLERANCE = 20
+
+
+private val ondaDarkScheme = darkColorScheme(
+    primary = Color(0xFFFF784F), onPrimary = Color(0xFF101211),
+    primaryContainer = Color(0xFF51291D), onPrimaryContainer = Color(0xFFFFDBCE),
+    secondary = Color(0xFFC1C8C0), onSecondary = Color(0xFF202420),
+    secondaryContainer = Color(0xFF303630), onSecondaryContainer = Color(0xFFF4F2ED),
+    tertiary = Color(0xFFB2C7BC), onTertiary = Color(0xFF12352A),
+    tertiaryContainer = Color(0xFF254238), onTertiaryContainer = Color(0xFFDEF1E8),
+    background = Color(0xFF101211), onBackground = Color(0xFFF4F2ED),
+    surface = Color(0xFF101211), onSurface = Color(0xFFF4F2ED),
+    surfaceVariant = Color(0xFF303630), onSurfaceVariant = Color(0xFFB6BEB6),
+    surfaceTint = Color(0xFFFF784F), outline = Color(0xFF858D85), outlineVariant = Color(0xFF343B35),
+    surfaceContainerLowest = Color(0xFF0A0C0B), surfaceContainerLow = Color(0xFF141715),
+    surfaceContainer = Color(0xFF1C201F), surfaceContainerHigh = Color(0xFF252A27),
+    surfaceContainerHighest = Color(0xFF303630), surfaceBright = Color(0xFF333935),
+    surfaceDim = Color(0xFF101211), inverseSurface = Color(0xFFF4F2ED),
+    inverseOnSurface = Color(0xFF101211), inversePrimary = Color(0xFF99401F)
+)
+
+private val ondaLightScheme = lightColorScheme(
+    primary = Color(0xFF9E3A19), onPrimary = Color.White,
+    primaryContainer = Color(0xFFFFDBCE), onPrimaryContainer = Color(0xFF66210A),
+    secondary = Color(0xFF505A52), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFE0E6DF), onSecondaryContainer = Color(0xFF222822),
+    background = Color(0xFFF4F2ED), onBackground = Color(0xFF101211),
+    surface = Color(0xFFF4F2ED), onSurface = Color(0xFF101211),
+    surfaceVariant = Color(0xFFE1E5DF), onSurfaceVariant = Color(0xFF4F5850),
+    outline = Color(0xFF727A72), outlineVariant = Color(0xFFC9CFC7),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF2F0EB),
+    surfaceContainer = Color(0xFFEAECE6), surfaceContainerHigh = Color(0xFFE2E5DF),
+    surfaceContainerHighest = Color(0xFFD8DDD5)
+)

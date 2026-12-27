@@ -6,9 +6,9 @@ import com.armanmaurya.internetradio.ui.shared.theme.AppColor
 import com.armanmaurya.internetradio.ui.shared.theme.AppTheme
 
 data class AppPreferences(
-    val themeMode: AppTheme = AppTheme.SYSTEM,
-    val useDynamicColor: Boolean = true,
-    val appColor: AppColor = AppColor.PURPLE,
+    val themeMode: AppTheme = AppTheme.DARK,
+    val useDynamicColor: Boolean = false,
+    val appColor: AppColor = AppColor.ONDA,
     val customColorArgb: Int = 0xFF00BCD4.toInt(),
     val appLanguage: String = "System",
     val selectedCountryCode: String? = null,
@@ -25,7 +25,7 @@ data class AppPreferences(
     val useFilterOnAdded: Boolean = false,
     val autoRouteToBrowseOnSearch: Boolean = true,
     val isSearchBarHidden: Boolean = false,
-    val isGridViewBrowse: Boolean = true,
+    val isGridViewBrowse: Boolean = false,
     val isGridViewRecent: Boolean = true,
     val autoPlayOnStart: Boolean = false,
     val autoSwitchOnStreamEnd: Boolean = false,
@@ -40,7 +40,7 @@ data class AppPreferences(
     val trackHistoryLimit: Int = 50,
     val recentLimit: Int = 50,
     val defaultTab: Int = 0,
-    val disableUpdateCheck: Boolean = false,
+    val disableUpdateCheck: Boolean = true,
     val lastUpdateCheckTime: Long = 0L,
     val maxRetryDuration: Long = 300_000L,
     val librarySortOption: LibrarySortOption = LibrarySortOption.RECENTLY_ADDED,
