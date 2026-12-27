@@ -126,7 +126,7 @@ fun StationCard(
         modifier = modifier
             .aspectRatio(1f)
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         border = if (isCurrentlyPlaying) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
     ) {
         val showThumbnails = LocalAppPreferences.current.showStationThumbnails
@@ -138,7 +138,7 @@ fun StationCard(
                         .data(station.favicon)
                         .build(),
                     contentDescription = stringResource(R.string.home_cd_station_logo, station.name),
-                    contentScale = ContentScale.Crop,
+                    contentScale = ContentScale.Fit,
                     filterQuality = FilterQuality.High,
                     modifier = Modifier
                         .fillMaxSize()

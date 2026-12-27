@@ -39,7 +39,7 @@ fun InternetRadioTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = Typography,
+        typography = OndaMobileTypography,
         content = content
     )
 }

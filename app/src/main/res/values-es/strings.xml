@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Internet Radio</string>
+    <string name="app_name">ONDA</string>
+    <string name="settings_color_onda">ONDA</string>
     <string name="version_format">Versión %1$s</string>
     <string name="general_search">Buscar</string>
     <string name="general_clear">Limpiar</string>

@@ -102,13 +102,13 @@ class SettingsRepositoryImpl @Inject constructor(
         }
         .map { preferences ->
             val themeModeName = preferences[PreferencesKeys.THEME_MODE]
-            val themeMode = AppTheme.entries.find { it.name == themeModeName } ?: AppTheme.SYSTEM
+            val themeMode = AppTheme.entries.find { it.name == themeModeName } ?: AppTheme.DARK
             
-            val useDynamicColor = preferences[PreferencesKeys.DYNAMIC_COLOR] ?: true
+            val useDynamicColor = preferences[PreferencesKeys.DYNAMIC_COLOR] ?: false
             val appColorName = preferences[PreferencesKeys.APP_COLOR]
             val storedAppColor = when (appColorName) {
                 "ORANGE" -> AppColor.PINK
-                else -> AppColor.entries.find { it.name == appColorName } ?: AppColor.PURPLE
+                else -> AppColor.entries.find { it.name == appColorName } ?: AppColor.ONDA
             }
             // Custom colours are hue-only. Older versions allowed any colour, so normalise the
             // saved value to its hue; a greyscale custom colour (no hue) becomes Monochrome.
@@ -139,7 +139,7 @@ class SettingsRepositoryImpl @Inject constructor(
             val useFilterOnAdded = preferences[PreferencesKeys.USE_FILTER_ON_ADDED] ?: false
             val autoRouteToBrowseOnSearch = preferences[PreferencesKeys.AUTO_ROUTE_TO_BROWSE_ON_SEARCH] ?: true
             val isSearchBarHidden = preferences[PreferencesKeys.SEARCH_BAR_HIDDEN] ?: false
-            val isGridViewBrowse = preferences[PreferencesKeys.IS_GRID_VIEW_BROWSE] ?: true
+            val isGridViewBrowse = preferences[PreferencesKeys.IS_GRID_VIEW_BROWSE] ?: false
             val isGridViewRecent = preferences[PreferencesKeys.IS_GRID_VIEW_RECENT] ?: true
             val isGridViewFavorites = preferences[PreferencesKeys.IS_GRID_VIEW_FAVORITES] ?: true
             val isGridViewAdded = preferences[PreferencesKeys.IS_GRID_VIEW_ADDED] ?: true
@@ -152,7 +152,7 @@ class SettingsRepositoryImpl @Inject constructor(
             val tvLyricsOpen = preferences[PreferencesKeys.TV_LYRICS_OPEN] ?: false
             val appLaunchCount = preferences[PreferencesKeys.APP_LAUNCH_COUNT] ?: 0
             val hasRatedApp = preferences[PreferencesKeys.HAS_RATED_APP] ?: false
-            val disableUpdateCheck = preferences[PreferencesKeys.DISABLE_UPDATE_CHECK] ?: false
+            val disableUpdateCheck = preferences[PreferencesKeys.DISABLE_UPDATE_CHECK] ?: true
             val lastUpdateCheckTime = preferences[PreferencesKeys.LAST_UPDATE_CHECK_TIME] ?: 0L
             val maxRetryDuration = preferences[PreferencesKeys.MAX_RETRY_DURATION] ?: 300_000L
             val librarySortOptionName = preferences[PreferencesKeys.LIBRARY_SORT_OPTION]

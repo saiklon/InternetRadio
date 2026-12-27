@@ -118,7 +118,7 @@ fun StationListCard(
                 indication = null,
                 onClick = onClick
             ),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isCurrentlyPlaying) MaterialTheme.colorScheme.secondaryContainer else CardDefaults.cardColors().containerColor
         )
@@ -130,7 +130,7 @@ fun StationListCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .padding(8.dp)
+                        .padding(12.dp)
                         .size(56.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .then(
@@ -146,7 +146,7 @@ fun StationListCard(
                                 .data(station.favicon)
                                 .build(),
                             contentDescription = stringResource(R.string.home_cd_station_logo, station.name),
-                            contentScale = ContentScale.FillBounds,
+                            contentScale = ContentScale.Fit,
                             filterQuality = FilterQuality.High,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -156,7 +156,7 @@ fun StationListCard(
                                     painter = painterResource(id = R.drawable.ic_launcher_foreground),
                                     contentDescription = null,
                                     colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                                    contentScale = ContentScale.FillBounds,
+                                    contentScale = ContentScale.Fit,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             },
@@ -165,7 +165,7 @@ fun StationListCard(
                                     painter = painterResource(id = R.drawable.ic_launcher_foreground),
                                     contentDescription = null,
                                     colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                                    contentScale = ContentScale.FillBounds,
+                                    contentScale = ContentScale.Fit,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
@@ -175,7 +175,7 @@ fun StationListCard(
                             painter = painterResource(id = R.drawable.ic_launcher_foreground),
                             contentDescription = null,
                             colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(MaterialTheme.colorScheme.primary),
-                            contentScale = ContentScale.FillBounds,
+                            contentScale = ContentScale.Fit,
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(MaterialTheme.colorScheme.surfaceVariant)

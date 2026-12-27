@@ -107,12 +107,12 @@ fun BrowseContent(
             columns = if (uiState.isGridView) GridCells.Adaptive(150.dp) else GridCells.Fixed(1),
             modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = 16.dp,
-            end = 16.dp,
+            start = 20.dp,
+            end = 20.dp,
             bottom = 16.dp + contentPadding.calculateBottomPadding()
         ),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             SearchFilters(
