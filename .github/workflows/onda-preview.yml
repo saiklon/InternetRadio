@@ -23,8 +23,7 @@ jobs:
           packages: 'platform-tools'
       - name: Install Android API 37
         run: |
-          sdkmanager --list --channel=3
-          sdkmanager --channel=3 'platforms;android-37'
+          sdkmanager --channel=3 'platforms;android-37.0'
       - name: Build FOSS debug APK
         run: bash ./gradlew --no-daemon assembleFossDebug
       - name: Upload APK
