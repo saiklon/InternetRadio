@@ -44,7 +44,7 @@ android {
         }
     }
     namespace = "com.armanmaurya.internetradio"
-    compileSdk = 37
+    compileSdk = providers.gradleProperty("ondaCompileSdk").orNull?.toIntOrNull() ?: 37
 
     defaultConfig {
         applicationId = "com.saiklon.onda"
